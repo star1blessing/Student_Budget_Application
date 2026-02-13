@@ -5,6 +5,8 @@ As a student, budgeting is not just about tracking expenses. It is about recogni
 
 This project focuses on clean structure, clear logic, and practical functionality.
 
+Live Demo: https://star1blessing.github.io/Student_Budget_Application/
+
 ---
 
 ## Project Overview
