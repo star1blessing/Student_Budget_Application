@@ -1,126 +1,127 @@
 # Student Budget Tracker
 
-A simple, clean, and responsive web application to help students track their monthly expenses and stay within budget.
+A simple web app I built to help students track monthly spending, understand where their money is going, and stay accountable to a set budget.
+As a student, budgeting is not just about tracking expenses. It is about recognizing patterns and building discipline.
 
-## Features
-
-### ✅ Core Functionality
-- **Monthly Budget Setting**: Set and edit your monthly budget limit
-- **Expense Tracking**: Add expenses across 5 categories:
-  - Food
-  - Transport
-  - Subscriptions
-  - School Costs
-  - Miscellaneous
-- **Real-time Summary**: View total spending, remaining budget, and highest expense category
-- **Budget Warning**: Visual alert when expenses exceed budget limit
-- **Edit & Delete**: Full CRUD operations on expense entries
-- **Persistent Storage**: All data saved in localStorage (survives page refresh)
-
-### 🎨 UI Features
-- Modern, gradient-based design with purple/blue theme
-- Responsive layout (works on desktop, tablet, and mobile)
-- Interactive cards and hover effects
-- Color-coded indicators for budget status
-- Modal dialog for editing expenses
-- Visual highlighting of the highest spending category
-- Clean table view of all expenses
-
-### 🔧 Technical Features
-- **Organized Code**: Separate HTML, CSS, and JavaScript files
-- **Commented Code**: Detailed comments explaining all logic
-- **localStorage Integration**: Automatic save/load of all data
-- **Form Validation**: Ensures valid data entry
-- **Accessible**: Semantic HTML and proper form labels
-- **Expandable**: Easy to add more expense categories
-
-## File Structure
-
-```
-budget-tracker/
-│
-├── index.html      # Main HTML structure
-├── styles.css      # All styling and responsive design
-├── script.js       # JavaScript logic and functionality
-└── README.md       # This file
-```
-
-## How to Use
-
-1. **Open the App**: Simply open `index.html` in any modern web browser
-2. **Set Your Budget**: Enter your monthly budget limit and click "Set Budget"
-3. **Add Expenses**: Fill in the expense form with:
-   - Description (e.g., "Lunch at cafeteria")
-   - Category (select from dropdown)
-   - Amount in dollars
-4. **Track Spending**: View your summary, category breakdown, and expense list
-5. **Manage Entries**: Use Edit or Delete buttons to modify expenses
-6. **Stay Informed**: Watch for warnings if you exceed your budget
-
-## Data Storage
-
-All data is stored locally in your browser using localStorage:
-- Expenses persist across browser sessions
-- Budget limit is remembered
-- No server or database required
-- Data is private to your browser
-
-## Adding More Categories
-
-To add new expense categories:
-
-1. Open `script.js`
-2. Find the `CATEGORIES` array (line 13)
-3. Add your new category name to the array:
-   ```javascript
-   const CATEGORIES = ['Food', 'Transport', 'Subscriptions', 'School Costs', 'Miscellaneous', 'Entertainment', 'Healthcare'];
-   ```
-4. Open `index.html`
-5. Add the new category to both select elements:
-   - Main form select (around line 42)
-   - Edit modal select (around line 116)
-
-## Browser Compatibility
-
-Works on all modern browsers:
-- Chrome/Edge (recommended)
-- Firefox
-- Safari
-- Opera
-
-## Customization
-
-### Colors
-Edit CSS variables in `styles.css` (lines 10-18):
-```css
-:root {
-    --primary-color: #4a90e2;
-    --danger-color: #dc3545;
-    /* ... etc */
-}
-```
-
-### Styling
-All styles are in `styles.css` with clear section comments
-
-### Functionality
-All JavaScript logic is in `script.js` with detailed comments
-
-## Future Enhancements (Ideas)
-
-- Export data to CSV
-- Import expenses from file
-- Date tracking for expenses
-- Weekly/Monthly view toggle
-- Charts and graphs
-- Multiple budget periods
-- Expense search/filter
-- Dark mode theme
-
-## License
-
-Free to use and modify for personal or educational purposes.
+This project focuses on clean structure, clear logic, and practical functionality.
 
 ---
 
-**Created as a student budget tracking tool** 💰📚
+## Project Overview
+
+The Student Budget Tracker allows users to:
+
+- Set a monthly budget
+- Add and categorize expenses
+- See total spending in real time
+- Track remaining balance
+- Identify their highest spending category
+- Edit or delete entries
+- Persist data using localStorage
+
+The goal was to build something practical and intuitive while keeping the code organized and easy to expand.
+
+---
+
+## Core Features
+
+### Budget Management
+- Set and update a monthly budget limit
+- Visual warning when spending exceeds the limit
+- Real time calculation of remaining balance
+
+### Expense Tracking
+
+Users can add expenses across five categories:
+- Food
+- Transport
+- Subscriptions
+- School Costs
+- Miscellaneous
+
+Each expense entry includes:
+- Description
+- Category
+- Dollar amount
+
+Full edit and delete functionality is supported.
+
+### Real Time Summary
+- Total amount spent
+- Remaining budget
+- Highest spending category
+- Clean table view of all entries
+
+All calculations update automatically when changes are made.
+
+---
+
+## Technical Details
+
+Project structure:
+
+
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
+
+### Frontend Structure
+- Semantic HTML
+- Responsive CSS layout
+- Modular JavaScript logic
+
+### Data Handling
+- localStorage stores:
+  - Budget amount
+  - Expense entries
+- Data persists across page refresh
+- No backend or database required
+
+### Code Quality
+- Organized functions
+- Clear naming conventions
+- Inline comments explaining logic
+- Form validation to prevent invalid entries
+
+The structure makes it easy to extend without rewriting the application.
+
+---
+
+## How to Use
+
+1. Open `index.html` in any modern browser.
+2. Set your monthly budget.
+3. Add expenses using the form.
+4. Monitor total spending and remaining balance.
+5. Edit or delete entries as needed.
+
+All updates reflect immediately.
+
+---
+
+## Customization
+
+### Adding Categories
+
+Update the `CATEGORIES` array in `script.js`:
+
+```javascript
+const CATEGORIES = ['Food', 'Transport', 'Subscriptions', 'School Costs', 'Miscellaneous', 'Entertainment'];'
+```
+#### Styling Changes
+All styles are centralized in styles.css, making it easy to modify:
+- Colors
+- Layout spacing
+- Responsive behavior
+
+ ##### Future Improvement Ideas
+- Export data to CSV
+- Import expenses from file
+- Date tracking for expenses
+- Weekly/Monthly view ( Multiple budget periods)
+- Charts  
+   - Spending visualizer
+- Expense search/filter
+
+
