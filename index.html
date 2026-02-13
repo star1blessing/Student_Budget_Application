@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Budget Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>Student Budget Tracker</h1>
+            <p class="subtitle">Track your monthly expenses and stay within budget</p>
+        </header>
+
+        <!-- Budget Limit Section -->
+        <section class="budget-section">
+            <div class="budget-input-group">
+                <label for="budgetLimit">Monthly Budget Limit:</label>
+                <div class="input-with-button">
+                    <input type="number" id="budgetLimit" placeholder="Enter budget limit" min="0" step="0.01">
+                    <button id="setBudgetBtn" class="btn btn-primary">Set Budget</button>
+                </div>
+            </div>
+            <div id="budgetDisplay" class="budget-display hidden">
+                <p>Budget: <span id="budgetAmount">$0.00</span></p>
+                <button id="editBudgetBtn" class="btn btn-secondary">Edit</button>
+            </div>
+        </section>
+
+        <!-- Expense Input Form -->
+        <section class="expense-form-section">
+            <h2>Add New Expense</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="expenseName">Description:</label>
+                    <input type="text" id="expenseName" placeholder="e.g., Groceries, Bus pass" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expenseCategory">Category:</label>
+                    <select id="expenseCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Subscriptions">Subscriptions</option>
+                        <option value="School Costs">School Costs</option>
+                        <option value="Miscellaneous">Miscellaneous</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expenseAmount">Amount ($):</label>
+                    <input type="number" id="expenseAmount" placeholder="0.00" min="0" step="0.01" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Add Expense</button>
+            </form>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="summary-section">
+            <h2>Budget Summary</h2>
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <h3>Total Spent</h3>
+                    <p class="summary-amount" id="totalSpent">$0.00</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Remaining</h3>
+                    <p class="summary-amount" id="remaining">$0.00</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Highest Category</h3>
+                    <p class="summary-category" id="highestCategory">None</p>
+                    <p class="summary-amount" id="highestAmount">$0.00</p>
+                </div>
+            </div>
+            
+            <!-- Budget Warning -->
+            <div id="budgetWarning" class="warning hidden">
+                ⚠️ Warning: You have exceeded your monthly budget limit!
+            </div>
+        </section>
+
+        <!-- Category Breakdown Section -->
+        <section class="category-breakdown-section">
+            <h2>Spending by Category</h2>
+            <div id="categoryBreakdown" class="category-grid">
+                <!-- Category cards will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Expenses List Section -->
+        <section class="expenses-list-section">
+            <h2>All Expenses</h2>
+            <div class="table-container">
+                <table id="expensesTable">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expensesTableBody">
+                        <!-- Expense rows will be dynamically inserted here -->
+                    </tbody>
+                </table>
+                <div id="noExpensesMessage" class="no-data">
+                    No expenses added yet. Start by adding your first expense above!
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Edit Expense</h2>
+            <form id="editExpenseForm">
+                <div class="form-group">
+                    <label for="editExpenseName">Description:</label>
+                    <input type="text" id="editExpenseName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editExpenseCategory">Category:</label>
+                    <select id="editExpenseCategory" required>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Subscriptions">Subscriptions</option>
+                        <option value="School Costs">School Costs</option>
+                        <option value="Miscellaneous">Miscellaneous</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editExpenseAmount">Amount ($):</label>
+                    <input type="number" id="editExpenseAmount" min="0" step="0.01" required>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
